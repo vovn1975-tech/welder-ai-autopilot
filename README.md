@@ -7,73 +7,66 @@
 ![Orchestrator](https://shields.io)
 ![Security](https://shields.io)
 
-> **Комплексная локальная экосистема из специализированных ИИ-агентов для автоматической разметки сварных стыков в САПР, аудита технологических карт сварки (WPS/WSP), сборки исполнительной документации ПТО и мобильного управления процессами.**
+> **An autonomous local multi-agent AI ecosystem designed for automated weld joint marking in CAD, welding procedure specification (WPS/PQR) auditing, automated QA/QC turnover package compilation, and mobile workflow control.**
 
 ---
 
-## ⚡ Эффективность внедрения: Было → Стало
+## ⚡ Industrial Impact: Before vs. After
 
-| Производственная задача | Ручная работа инженера ПТО | WELDER AI ECOSYSTEM |
+| Engineering Task | Manual QA/QC Engineering | WELDER AI ECOSYSTEM |
 | :--- | :---: | :---: |
-| **Разметка сложной аксонометрии** | 3–4 рабочих дня (24–32 часа) | **7 минут 20 секунд** |
-| **Ведомость стыков и сводка по Ø** | Ручной подсчёт и перебивка | **Мгновенная выгрузка (CSV / Excel)** |
-| **Аудит журналов и подбор WPS/WSP** | Ручная сверка по таблицам | **Автоматический AI-аудит и сшивка** |
-| **Информационная безопасность (ИБ)** | — | **100% автономно на ПК (без интернета)** |
+| **Isometric Piping Weld Marking** | 3–4 business days (24–32 hours) | **7 minutes 20 seconds** |
+| **Weld Logs & Pipe Diameter Summaries** | Manual counting & data entry | **Instant automated export (CSV / Excel)** |
+| **Log Auditing & WPS/PQR Matching** | Manual cross-checking against tables | **Automated AI audit & log compilation** |
+| **Data Security & Confidentiality** | — | **100% On-Premise / Air-Gapped (No Cloud)** |
 
 ---
 
-## 🎬 Демонстрация работы САПР-автопилота
+## 🎬 Live CAD Autopilot Demonstration
 
-*(Ускоренная запись автоматической разметки разветвлённой схемы трубопровода в nanoCAD 26)*
+*(Time-lapse recording of automated weld joint detection and callout placement on a complex piping isometric in nanoCAD 26)*
 
-![Демонстрация работы](demo.gif)
+![Live CAD Demonstration](demo.gif)
 
 ---
 
-## 🖥️ Графические пульты управления (Control Consoles)
+## 🖥️ Graphical Control Consoles
 
-### 1. Weld Joint Marking Console (Пульт управления разметкой стыков)
+### 1. Weld Joint Marking Console
 ![Weld Joint Marking Console](Joint%20Marking%20Control%20Panel.png)
 
-| Элемент интерфейса | Перевод на английский | Назначение в системе |
-| :--- | :--- | :--- |
-| **1. ЗАПУСТИТЬ nanoCAD 26** | `1. Launch nanoCAD 26` | Инициализация САПР-среды и загрузка рабочего чертежа |
-| **2. ЗАПУСТИТЬ МОСТ (Server)** | `2. Start Bridge Server` | Запуск локального API-шлюза между Python и ядром nanoCAD |
-| **3. ЗАПУСТИТЬ ПЧЕЛКУ (Qwen3, порт 8080)** | `3. Start Worker LLM (Qwen3, Port 8080)` | Поднятие локального инференс-сервера языковой модели |
-| **4. РАЗМЕТИТЬ СТЫКИ НА ЧЕРТЕЖЕ** | `4. Auto-Mark Weld Joints` | Автоматический поиск узлов, нумерация и расстановка выносок |
-| **5. СОХРАНИТЬ КОПИЮ (_STYKI.dwg)** | `5. Save Marked Copy (_STYKI.dwg)` | Сохранение результата в отдельный DWG-файл без перезаписи исходника |
-| **6. ОТКРЫТЬ ПАПКУ РЕЗУЛЬТАТОВ** | `6. Open Output Folder` | Переход к сгенерированным чертежам и ведомостям стыков |
-| **Доп. команда по чертежу (без правки кода)** | `Custom Drawing Prompt (No-Code)` | Выполнение произвольных задач по чертежу на естественном языке |
+| UI Control | System Function |
+| :--- | :--- |
+| **1. Launch nanoCAD 26** | Initializes the CAD environment and loads the active DWG drawing |
+| **2. Start Bridge Server** | Launches the local Python-to-CAD API bridge gateway |
+| **3. Start Worker LLM (Qwen3, Port 8080)** | Spins up the local inference server for real-time AI processing |
+| **4. Auto-Mark Weld Joints** | Detects piping nodes, assigns sequential joint IDs, and places callouts |
+| **5. Save Marked Copy (_STYKI.dwg)** | Exports the annotated drawing to a new DWG file without overwriting originals |
+| **6. Open Output Folder** | Opens the directory containing generated DWG files and weld schedules |
+| **Custom Drawing Prompt (No-Code)** | Executes custom geometry and annotation commands via natural language |
 
-### 2. Agent Control Console (Пульт управления агентом ПТО)
+### 2. Agent Control Console (QA/QC Documentation Pipeline)
 ![Agent Control Console](Agent%20Control%20Console.png)
 
-| Элемент интерфейса | Перевод на английский | Назначение в системе |
-| :--- | :--- | :--- |
-| **1. Сборка журнала ПТО (my_input -> СОБРАНО)** | `1. Assemble PTO Log (Input -> Assembled)` | Автоматический парсинг исходных данных и формирование первичного реестра |
-| **2. Анализ = Лечение журнала (СОБРАНО -> ИСПРАВЛЕНО)** | `2. Audit & Auto-Heal Log (Assembled -> Fixed)` | Проверка коллизий, дублей стыков, допусков и автоисправление ошибок |
-| **3. Вшить УЗК (ИСПРАВЛЕНО -> ФИНИШ)** | `3. Embed UT / NDT Results (Fixed -> Final)` | Интеграция протоколов ультразвукового и неразрушающего контроля |
-| **4. Сшивание / объединение журналов (в ФИНИШ)** | `4. Merge & Compile Logs (to Final)` | Пакетная сборка единого исполнительного журнала по объекту |
-| **5. WSP-Бот ПТО (Техкарты ОТК)** | `5. WPS/WSP Bot (QC Tech Cards)` | Автоматический подбор согласованных технологических карт сварки |
+| UI Control | System Function |
+| :--- | :--- |
+| **1. Assemble PTO Log (Input -> Assembled)** | Parses raw field data and generates structured primary weld registers |
+| **2. Audit & Auto-Heal Log (Assembled -> Fixed)** | Detects duplicate joints, tolerance mismatches, and auto-corrects log anomalies |
+| **3. Embed UT / NDT Results (Fixed -> Final)** | Integrates Ultrasonic (UT) and Non-Destructive Testing (NDT) inspection reports |
+| **4. Merge & Compile Logs (to Final)** | Compiles multi-sheet logs into a unified project turnover package |
+| **5. WPS/WSP Bot (QC Tech Cards)** | Automatically matches and validates approved Welding Procedure Specifications |
 
 ---
 
-## 🏆 Квалификация автора
-## 🏆 Инженерная и AI-квалификация автора
+## 🏆 Engineering Background & AI Credentials
 
-* **Senior Welding Engineer & QC Lead (Level III)** — многолетний опыт организации сварочного производства, разработки и аудита WPS/PQR, а также неразрушающего контроля (NDT) на объектах повышенной опасности (трубопроводы под давлением, котлы, строительные конструкции — практика по стандартам, гармонизированным с **ASME IX / B31.3** и **AWS D1.1**).
-* **NVIDIA Academy Certified (AI & GenAI Practice)** — подтверждённая квалификация в области искусственного интеллекта, локальных LLM и промышленной автоматизации.
-* ## 🏆 Инженерный бэкграунд и AI-квалификация автора
+* **Senior Welding & Construction Lead (Level III)** — 18+ years of hands-on leadership in welding engineering, QA/QC management, and turnover documentation delivery across flagship global energy, nuclear, and oil & gas megaprojects:
+  * **Akkuyu Nuclear Power Plant (Turkey):** Led installation of critical process equipment and piping systems; delivered key project milestones inspected during official site visits by Rosatom Director General A. Likhachev and Turkish Minister of Energy A. Bayraktar.
+  * **Sakhalin-2 LNG & Oil Project (Shell / Mitsubishi / Sakhalin Energy):** Construction Superintendent on high-complexity international oil & gas infrastructure.
+  * **ESPO "Russia – China" Crude Oil Pipeline (Skovorodino – Mohe) & Transneft:** Directed plate-by-plate erection of large-scale storage tanks (up to 20,000 m³); personally presented construction schedules and technical progress on-site to the First Vice President of Transneft.
+  * **NOVATEK Gas Condensate Fractionation & Transshipment Complex (Ust-Luga) & Atomstroyexport / Enel OGK-5 (CCGT-410 MW):** Managed installation of ultra-large diameter pipelines (up to DN 3000 mm) and high-pressure power systems commissioned at the presidential level.
+  * Extensive compliance expertise aligned with **ASME Section IX / B31.3**, **AWS D1.1**, and **NAKS Level III** (Pressure Vessels, Boilers, Oil & Gas Chemical Equipment, Structural Steel, and Industrial Safety).
+* **NVIDIA Academy Certified (AI & GenAI Practice)** — Verified qualification in Artificial Intelligence, Large Language Models, and industrial AI deployment.
 
-* **Senior Welding & Construction Engineer (Level III)** — более 15 лет опыта руководства сварочно-монтажными работами, разработки WPS/PQR и сдачи исполнительной документации на крупнейших энергетических и нефтегазовых объектах:
-  * **Атомстройэкспорт (ASE) / Enel ОГК-5 (ПГУ-410 МВт):** монтаж магистральных циркводоводов сверхбольших диаметров (**Ду-1840 – Ду-3000 мм**), полный цикл сдачи ИД генподрядчику и заказчику.
-  * **ГНПС «Тайшет» (нефтегазовая инфраструктура):** монтаж технологических трубопроводов насосных станций, систем пожаротушения и несущих металлоконструкций.
-  * Практика соответствует требованиям **ASME IX / B31.3** и **AWS D1.1** (объекты повышенной опасности: котлы, сосуды под давлением, трубопроводы).
-* **NVIDIA Academy Certified (AI & GenAI Practice)** — подтверждённая квалификация в области искусственного интеллекта, локальных LLM и промышленной автоматизации.
+![NVIDIA Certificate](cert_nvidia.png)
 
-
-
-* **Аттестация НАКС III уровня** — экспертная практика в сварочном производстве, технологии сварки и строительном контроле на опасных производственных объектах (КО, ОХНВП, СК).
-* **NVIDIA Academy Certified (AI & GenAI Practice)** — подтверждённая квалификация в области искусственного интеллекта и генеративных моделей.
-
-![Сертификат NVIDIA](cert_nvidia.png)
