@@ -44,7 +44,7 @@
 
 ### 2. Agent Control Console (QA/QC Documentation Pipeline)
 ![Agent Control Console](Agent%20Control%20Console.png)
-
+![Live Welding Log Automation](welding_log_demo.gif)
 | UI Control | System Function |
 | :--- | :--- |
 | **1. Assemble PTO Log (Input -> Assembled)** | Parses raw field data and generates structured primary weld registers |
