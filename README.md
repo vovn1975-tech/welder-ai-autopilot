@@ -1,11 +1,8 @@
-# 🚀 WELDER AI ECOSYSTEM — Промышленная AI-платформа для сварки, САПР и ПТО
+# 🚀 WELDER AI ECOSYSTEM — Industrial AI Platform for Welding, CAD & QA/QC Documentation
 
-![Status](https://shields.io)
-![Speedup](https://shields.io)
-![Models](https://shields.io)
-![CAD](https://shields.io)
-![Orchestrator](https://shields.io)
-![Security](https://shields.io)
+
+🟢 **`STATUS: PRODUCTION READY`** &nbsp;|&nbsp; ⚡ **`SPEEDUP: 250x FASTER (7 MIN VS 4 DAYS)`** &nbsp;|&nbsp; 🧠 **`AI CORE: QWEN3 / QWEN2.5-VL`** &nbsp;|&nbsp; 📐 **`CAD: nanoCAD 26 API`** &nbsp;|&nbsp; ⚙️ **`ORCHESTRATOR: n8n + PYTHON`** &nbsp;|&nbsp; 🔒 **`SECURITY: 100% AIR-GAPPED OFFLINE`**
+
 
 > **An autonomous local multi-agent AI ecosystem designed for automated weld joint marking in CAD, welding procedure specification (WPS/PQR) auditing, automated QA/QC turnover package compilation, and mobile workflow control.**
 
